@@ -1,0 +1,83 @@
+/* Tama site: Direction D colours (spec §6), system fonts, no external resources. */
+:root {
+  color-scheme: light dark;
+  --bg: #FBEFE2;
+  --text: #2B1715;
+  --muted: #6B4F49;
+  --accent: #A8741F;
+  /* Darker accent for link text: #A8741F on #FBEFE2 is only ~3.6:1; this is ~5.2:1 (WCAG AA). */
+  --link: #8A5A12;
+  --rule: #E8D5C1;
+  --card: #FFF7EE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1E100E;
+    --text: #F6E6D6;
+    --muted: #C9AFA2;
+    --accent: #D9A54A;
+    --link: #E2B461;
+    --rule: #3D2622;
+    --card: #2A1714;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  border-top: 4px solid var(--accent);
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.lang {
+  text-align: right;
+  font-size: 0.9375rem;
+  margin: 0 0 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.375rem; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.125rem; margin: 1.5rem 0 0.25rem; }
+
+.lead { color: var(--muted); margin-top: 0; }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover, a:focus { text-decoration-thickness: 2px; }
+
+ul, ol { padding-left: 1.25rem; }
+li { margin: 0.25rem 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+
+address { font-style: normal; margin: 0 0 1em; }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
